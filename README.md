@@ -30,6 +30,8 @@ reviews.head()
 
 Use `random_state=SEED` for stochastic models and data splits. Keep downloaded data out of Git.
 
+Quick exploration: [yelp_exploration.ipynb](yelp_exploration.ipynb). Open a copy in Colab to inspect ratings, review length, votes, publication years, and rating-associated words; the closing section suggests questions for discussion.
+
 ## Requirements and dates
 
 - Complete [QUESTIONS.md](QUESTIONS.md) with **2-3 questions**, including at least one **causal or counterfactual** question. Include its causal diagram, treatment, outcome, and planned adjustment variables.
