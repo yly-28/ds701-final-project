@@ -1,0 +1,64 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Notebook checkpoints and local execution copies
+.ipynb_checkpoints/
+/results/executed/
+
+# Downloaded data and generated intermediate data
+# Keep data documentation, provenance manifests, and small authored figures tracked.
+/data/raw/
+/data/interim/
+/data/processed/
+/results/cache/
+/results/models/
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+
+# Editor and operating-system files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temporary files and logs
+/tmp/
+/temp/
+*.log
+*.tmp
+
+# LaTeX build files; keep the final PDF report tracked
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+*.toc

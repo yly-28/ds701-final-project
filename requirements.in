@@ -1,0 +1,12 @@
+# Direct dependencies for the four dataset options and notebook execution.
+# requirements.txt pins the resolved environment for Python 3.12.
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+networkx
+requests
+jupyterlab
+nbconvert
+ipykernel
