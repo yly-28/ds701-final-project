@@ -1,91 +1,43 @@
-# DS701 Final Team Project - Fall 2026
+# DS701 Final Project - Yelp
 
-Private working repository for our DS701 final project.
+Private repository for our DS701 Fall 2026 group project. We selected **Yelp reviews** and will work individually in **Google Colab**.
 
-**Status: project scaffold. The dataset, research questions, analyses, and final report are still to be completed by the team.** The notebook runs in scaffold mode until a dataset is selected; that is a setup check, not a completed investigation.
+## Team and Colab notebooks
 
-Team: [@yly-28](https://github.com/yly-28), [@Johannes2755](https://github.com/Johannes2755), and [@xiding-code](https://github.com/xiding-code). See [TEAM.md](TEAM.md) for access and member details.
+| Member | Colab link |
+| --- | --- |
+| [@yly-28](https://github.com/yly-28) | TODO |
+| [@Johannes2755](https://github.com/Johannes2755) | TODO |
+| [@xiding-code](https://github.com/xiding-code) | TODO |
 
-## Start here
+Each member can use their own Colab notebook. Add its link above and record actual work in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Team details and oral appointments are in [TEAM.md](TEAM.md).
 
-1. Read the [original assignment](final-project.pdf) and the [detailed Chinese requirements summary](docs/PROJECT_REQUIREMENTS.zh-CN.md).
-2. Compare the four allowed datasets in [DATASETS.md](docs/DATASETS.md), then choose **one** together.
-3. Fill in [QUESTIONS.md](QUESTIONS.md): **2-3 concrete questions**, including **at least one causal or counterfactual question** with an assumed diagram, treatment, outcome, and adjustment plan.
-4. Open [notebooks/final_project.ipynb](notebooks/final_project.ipynb), set `DATASET` to the chosen option, and run the loading cells.
-5. Follow the [project plan and submission checklist](docs/PROJECT_PLAN.md). Keep [CONTRIBUTIONS.md](CONTRIBUTIONS.md) current as actual work is completed.
+## Data
 
-## Required dates and deliverables
-
-| Milestone | Date | What must be ready |
-| --- | --- | --- |
-| Written check | Before our scheduled oral on **Thu Nov 19 or Mon Nov 23, 2026** | Push `QUESTIONS.md`, including the causal design |
-| Checkpoint oral | **Nov 19 or Nov 23**, by section schedule | 15 or 20 minutes; start with a 5-minute summary; individual score **10%** |
-| Recommended completion | **Mon Nov 30** | Aim to finish before quiz-3 day |
-| Final submission | **Wed Dec 2, 11:59 pm** | Push notebook, PDF report, and contributions; submit **PDF + repository link on Gradescope** |
-| Final oral | **Thu Dec 3 or Fri Dec 4**, by appointment | 15 or 20 minutes; 5-minute summary, then individual questions; individual score **20%** |
-
-The report is **at most 3 pages**, including figures; references do not count. Organize it per question: **question -> approach and why -> evidence -> limitations**, including an explicit causal-claims paragraph. The repository must remain **private**, with `trgardos` and `Farid-Karimli` invited as collaborators.
-
-The team component is **70%**, based on technique appropriateness, justification quality, and result integrity; individual oral comprehension contributes **30%**. AI assistance is allowed, but every member must understand and justify AI-assisted work. The assignment's last timeline contains weekday typos; this repository follows its opening table and Deliverables section.
-
-## Local setup
-
-Use Python **3.12** and a virtual environment. Run these commands from the repository root:
-
-```bash
-git clone https://github.com/yly-28/ds701-final-project.git
-cd ds701-final-project
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m jupyter lab
-```
-
-On Windows, activate with `.venv\Scripts\Activate.ps1`. If `python3.12` is not the executable name on your system, use the local command for Python 3.12. You must accept the repository invitation before cloning this private repository, and GitHub must be authenticated in your Git client.
-
-`requirements.in` lists the direct dependencies; `requirements.txt` pins the resolved environment with platform markers for shared use. Agree on dependency changes and regenerate the lock file with `uv pip compile --universal requirements.in --python-version 3.12 --output-file requirements.txt`.
-
-## Reproduce the notebook
-
-In `notebooks/final_project.ipynb`, choose exactly one dataset key:
+The assignment provides 10,000 Yelp reviews from 2005-2015, including review text, star ratings, dates, and useful/funny/cool votes. Load the data directly in Colab:
 
 ```python
-DATASET = "yelp"       # or "movielens", "polblogs", "nsw"
+import random
+import numpy as np
+import pandas as pd
+
+SEED = 701
+random.seed(SEED)
+np.random.seed(SEED)
+reviews = pd.read_json("https://tools4ds.github.io/ds701/data/review.json", lines=True)
+reviews.head()
 ```
 
-`src/data.py` downloads from the assignment's URLs, reads cached files on subsequent runs, and writes a local SHA-256 provenance manifest. Network access is needed on the first load. The notebook fixes seed **701**; pass `random_state=SEED` to stochastic estimators and splitters you add.
+Use `random_state=SEED` for stochastic models and data splits. Keep downloaded data out of Git.
 
-Before each checkpoint and the final submission, restart the kernel and run all cells. A command-line check is:
+## Requirements and dates
 
-```bash
-mkdir -p results/executed
-python -m jupyter nbconvert --to notebook --execute notebooks/final_project.ipynb \
-  --output final_project.executed.ipynb --output-dir results/executed \
-  --ExecutePreprocessor.timeout=600
-```
+- Complete [QUESTIONS.md](QUESTIONS.md) with **2-3 questions**, including at least one **causal or counterfactual** question. Include its causal diagram, treatment, outcome, and planned adjustment variables.
+- **Before our Nov 19 or Nov 23 checkpoint oral:** push the completed `QUESTIONS.md`.
+- **By Dec 2, 2026, 11:59 pm:** put the submission notebook, report PDF, and completed `CONTRIBUTIONS.md` in this repository; submit the **PDF and repository link on Gradescope**. Export the submission notebook from Colab with a working data-loading cell, fixed seeds, and a successful fresh-runtime run. A Colab link alone does not replace the notebook file required in the repository.
+- The report is **at most 3 pages including figures**, excluding references. For each question, explain the question, approach and why, evidence, and limitations, including what can and cannot be claimed causally.
+- **Final oral: Dec 3 or Dec 4.** Each oral starts with a 5-minute summary. Grading: team 70%, checkpoint individual 10%, final individual 20%. Everyone must understand and justify their work, including AI-assisted work.
 
-Review the executed copy, then save the reviewed final notebook at `notebooks/final_project.ipynb`. Downloaded data, virtual environments, and execution copies are ignored by Git. **Notebooks, the final report PDF, authored figures, and project documentation are tracked.**
+Original instructions: [final-project.pdf](final-project.pdf). Recommended completion target: Nov 30. Research questions, task ownership, and oral appointment times are still to be agreed by the team.
 
-## Repository structure
-
-```text
-final-project.pdf                 Original assignment (unchanged)
-README.md                        Setup, deadlines, and navigation
-QUESTIONS.md                     Required checkpoint document (template)
-CONTRIBUTIONS.md                 Required per-member work record (template)
-TEAM.md                          Team, access, and scheduling details
-requirements.in / requirements.txt
-data/                            Data instructions and source bookkeeping
-docs/                            Requirements, dataset menu, plan, oral preparation
-notebooks/final_project.ipynb     Main notebook (starter)
-src/data.py                      Data loaders for all four allowed choices
-reports/                         Report outline; add final_report.pdf here later
-results/                         Authored figures and result tables
-.github/                         Task and pull-request templates
-```
-
-## Collaboration
-
-Use short task branches and pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md). Record actual decisions and unsuccessful approaches in [DECISIONS.md](docs/DECISIONS.md). The templates and suggested workflow are team conveniences; the assignment's mandatory requirements are identified in the requirements summary and checklist.
-
-Repository setup and live-source loading checks are recorded in [SETUP_VALIDATION.md](docs/SETUP_VALIDATION.md).
+Keep this repository **private**.
