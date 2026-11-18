@@ -11,7 +11,7 @@ Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 2
 
 ## Q2 - causal or counterfactual
 
-- Question: TODO.
+- Question: Longer reviews get more useful votes. Would writing a longer review cause higher votes, or are there other confounding factors at play (such as star rating or user)?
 - Treatment / intervention: TODO.
 - Outcome: TODO.
 - Assumed causal diagram: TODO.
