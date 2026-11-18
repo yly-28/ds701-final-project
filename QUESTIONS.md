@@ -11,9 +11,9 @@ Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 2
 
 ## Q2 - causal or counterfactual
 
-- Question: Longer reviews get more useful votes. Would writing a longer review cause higher votes, or are there other confounding factors at play (such as star rating or user)?
+- Question: What exactly determines a **cool** review?
 - Treatment / intervention: TODO.
-- Outcome: TODO.
+- Outcome: Review is **cool.**
 - Assumed causal diagram: TODO.
 - Variables to adjust for, and why: TODO.
 - Method and assumptions: TODO.
