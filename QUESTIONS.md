@@ -4,7 +4,7 @@ Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 2
 
 ## Q1
 
-- Question: TODO.
+- Question: Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times?
 - Method, baseline, and why: TODO.
 - Evaluation and evidence: TODO.
 - Limitations: TODO.
@@ -19,7 +19,7 @@ Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 2
 - Method and assumptions: TODO.
 - What we can and cannot conclude: TODO.
 
-## Q3 - optional
+## Q3 
 
 Delete this section if we choose two questions.
 
