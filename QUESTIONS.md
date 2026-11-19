@@ -11,7 +11,7 @@ Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 2
 
 ## Q2 - causal or counterfactual
 
-- Question: What exactly makes a review **cool** as compared to *funny* or *useful?* Does the mix shift in favor of funny/useful if the star rating changes?
+- Question: What exactly makes a review **cool** as compared to *funny* or *useful?* Does the mix shift in favor of funny/useful if the sentiment of the review changes?
 - Treatment / intervention: TODO.
 - Outcome: Review is **cool.**
 - Assumed causal diagram: TODO.
