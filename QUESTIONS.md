@@ -37,6 +37,8 @@ flowchart LR
     B["Star Rating"] --> L["Cool Share"]
     P["Tone"] --> L
     B --> P
+    F["Reviewer"] --> P
+    F --> L
 ```
 
 - Variables to adjust for, and why: TODO.
