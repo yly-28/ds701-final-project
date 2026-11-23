@@ -40,15 +40,14 @@ flowchart LR
     F --> L
     P --> G["Review Length"]
     G --> L
-    H["Review age"] --> L
+    H["Review date (era)"] --> L
     P --> I["Has >= 1 vote (conditioned on)"]
     H --> I
     J["Business"] --> P
     J --> L
     K["Experience"] --> B
     K --> P
-    H --> Q["Exposure time"]
-    Q --> I
+    H --> I I
     F --> G
     F --> B
 ```
