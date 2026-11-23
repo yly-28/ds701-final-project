@@ -30,7 +30,15 @@ The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common caus
 - Question: What exactly makes a review **cool** as compared to *funny* or *useful?* Does the mix shift in favor of funny/useful if the sentiment of the review changes?
 - Treatment: TEXT TONE
 - Outcome: COOL VOTESHARE (Cool votes divided by total votes, for all reviews with at least one vote.)
-- Assumed causal diagram: TODO.
+- Assumed causal diagram:
+
+```mermaid
+flowchart LR
+    B["Star Rating"] --> L["Cool Share"]
+    P["Tone"] --> L
+    B --> P
+```
+
 - Variables to adjust for, and why: TODO.
 - Method and assumptions: TODO.
 - What we can and cannot conclude: TODO.
