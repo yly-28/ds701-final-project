@@ -41,6 +41,7 @@ flowchart LR
     F --> L
     P --> G["Review Length"]
     G --> L
+    H["Review age"] --> L
     
 ```
 
