@@ -1,13 +1,29 @@
 # Yelp research questions
 
-Dataset: **Yelp reviews**. Complete **2-3 questions** before our Nov 19 or Nov 23 checkpoint oral. The dataset is selected; the questions below are still to be decided by the team.
+Dataset: **Yelp reviews**.
 
-## Q1
+## Q1 - causal question
 
-- Question: Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times?
-- Method, baseline, and why: TODO.
-- Evaluation and evidence: TODO.
-- Limitations: TODO.
+Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times?
+
+- **Treatment/exposure (L):** continuous review word count.
+- **Outcome (Y):** 1 if at least one useful vote is recorded, otherwise 0; measured at the dataset snapshot.
+- **Planned adjustment:** publication year (P), to account for publication-cohort differences and possible accumulated voting opportunities; business ID (B), to account for business-level differences. Unobserved reviewer/experience factors (U) remain a limitation to causal interpretation.
+
+**Assumed causal diagram:**
+
+```mermaid
+flowchart LR
+    B["Business context: business ID proxy"] --> L["Review word count"]
+    P["Publication year"] --> L
+    U["Unobserved reviewer/experience factors"] -.-> L
+    L --> Y["At least one recorded useful vote"]
+    B --> Y
+    P --> Y
+    U -.-> Y
+```
+
+The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common causes.
 
 ## Q2 - causal or counterfactual
 
