@@ -51,8 +51,17 @@ flowchart LR
 
 ## Q3 
 
-Delete this section if we choose two questions.
+Q3
 
-- Question: TODO.
-- Method and why: TODO.
-- Evaluation, evidence, and limitations: TODO.
+* Question: How well does review text predict the star rating (low 1-2,
+  mid 3, high 4-5), and which words carry the signal?
+
+* Method and why: TF-IDF with class-weighted logistic regression against a
+  majority-class baseline; we keep stop words and add bigrams because
+  negations ("not", "never") flip meaning, and drop words seen in fewer
+  than 3 reviews.
+
+* Evaluation, evidence, and limitations: Macro-F1 with 5-fold
+  cross-validation grouped by business, plus a train-on-2005-2013,
+  test-on-2014-2015 check because ratings drift. Mid (3-star) reviews mix
+  praise and complaints, so we expect them to be the hardest class.
