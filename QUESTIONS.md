@@ -2,7 +2,7 @@
 
 Dataset: **Yelp reviews**.
 
-## Q1 - causal question
+## Q1 - causal question (answered by Wilson)
 
 Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times?
 
@@ -25,7 +25,7 @@ flowchart LR
 
 The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common causes.
 
-## Q2 - causal or counterfactual
+## Q2 - causal question (answered by John)
 
 - Question: What exactly makes a review **cool** as compared to *funny* or *useful?* Among reviews with at least one vote, would the review’s cool share be lower if its text were written in a more negative tone, holding its star rating fixed?
 - Treatment: TEXT TONE
@@ -36,20 +36,28 @@ The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common caus
 flowchart LR
     B["Star Rating"] --> L["Cool Share"]
     P["Tone"] --> L
-    B --> P
-    F["Reviewer"] --> P
+    F["Reviewer (partly observed)"] --> P
     F --> L
     P --> G["Review Length"]
     G --> L
     H["Review age"] --> L
-    
+    P --> I["Has >= 1 vote (conditioned on)"]
+    H --> I
+    J["Business"] --> P
+    J --> L
+    K["Experience"] --> B
+    K --> P
+    H --> Q["Exposure time"]
+    Q --> I
+    F --> G
+    F --> B
 ```
 
 - Variables to adjust for, and why: Review length. Some of my analysis indicates a possible relationship between review length and tone, so any relationship tone has with voteshare could be affected by the length of the review.
 - Method and assumptions: TODO.
 - What we can and cannot conclude: TODO.
 
-## Q3 
+## Q3 -- answered by George
 
 Q3
 
