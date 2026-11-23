@@ -52,19 +52,19 @@ flowchart LR
 ```
 
 Backdoor paths to Cool Share:
-Tone ← Business → Cool Share
-Tone ← Experience → Star Rating → Cool Share
-Tone ← Experience → Star Rating ← Reviewer → Cool Share
-Tone ← Reviewer → Cool Share
-Tone ← Reviewer → Review Length → Cool Share
-Tone ← Reviewer → Star Rating → Cool Share
-Tone ← Experience → Star Rating ← Reviewer → Review Length → Cool Share
+ - Tone ← Business → Cool Share
+ - Tone ← Experience → Star Rating → Cool Share
+ - Tone ← Experience → Star Rating ← Reviewer → Cool Share
+ - Tone ← Reviewer → Cool Share
+ - Tone ← Reviewer → Review Length → Cool Share
+ - Tone ← Reviewer → Star Rating → Cool Share
+ - Tone ← Experience → Star Rating ← Reviewer → Review Length → Cool Share
 
-Adjust for: Star Rating (blocks 2 backdoor paths to cool share), Business, Review date (selection path), Reviewer as far as can be observed (paths 3, 4, 5 and 7, partly)
-Conditioned on by design: Has ≥1 vote
-Don’t adjust for: Review Length (mediator)
-Can’t adjust for: Experience (unobserved; only path 2 is covered by Star Rating)
-Remaining bias: reviewer confounding, which stays partly open
+ - Adjust for: Star Rating (blocks 2 backdoor paths to cool share), Business, Review date (selection path), Reviewer as far as can be observed (paths 3, 4, 5 and 7, partly)
+ - Conditioned on by design: Has ≥1 vote
+ - Don’t adjust for: Review Length (mediator)
+ - Can’t adjust for: Experience (unobserved; only path 2 is covered by Star Rating)
+ - Remaining bias: reviewer confounding, which stays partly open
 
 ## Q3 -- answered by George
 
