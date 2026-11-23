@@ -39,9 +39,12 @@ flowchart LR
     B --> P
     F["Reviewer"] --> P
     F --> L
+    P --> G["Review Length"]
+    G --> L
+    
 ```
 
-- Variables to adjust for, and why: TODO.
+- Variables to adjust for, and why: Review length. Some of my analysis indicates a possible relationship between review length and tone, so any relationship tone has with voteshare could be affected by the length of the review.
 - Method and assumptions: TODO.
 - What we can and cannot conclude: TODO.
 
