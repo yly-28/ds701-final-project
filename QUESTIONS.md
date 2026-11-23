@@ -28,8 +28,8 @@ The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common caus
 ## Q2 - causal or counterfactual
 
 - Question: What exactly makes a review **cool** as compared to *funny* or *useful?* Does the mix shift in favor of funny/useful if the sentiment of the review changes?
-- Treatment / intervention: TODO.
-- Outcome: Review is **cool.**
+- Treatment: TEXT TONE
+- Outcome: COOL VOTESHARE (Cool votes divided by total votes, for all reviews with at least one vote.)
 - Assumed causal diagram: TODO.
 - Variables to adjust for, and why: TODO.
 - Method and assumptions: TODO.
