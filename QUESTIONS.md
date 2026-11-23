@@ -47,7 +47,7 @@ flowchart LR
     J --> L
     K["Experience"] --> B
     K --> P
-    H --> I I
+    H --> I
     F --> G
     F --> B
 ```
