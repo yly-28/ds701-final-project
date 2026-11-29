@@ -49,6 +49,9 @@ flowchart LR
     K --> P
     F --> G
     F --> B
+    Q["Time Since First Review"] --> P
+    Q --> L
+    Q --> I
 ```
 
 Backdoor paths to Cool Share:
