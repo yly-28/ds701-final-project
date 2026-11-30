@@ -8,7 +8,9 @@ Would increasing review length increase the probability of receiving at least on
 
 - **Treatment/exposure (L):** continuous review word count.
 - **Outcome (Y):** 1 if at least one useful vote is recorded, otherwise 0; measured at the dataset snapshot.
-- **Planned adjustment:** publication year (P), to account for publication-cohort differences and possible accumulated voting opportunities; business ID (B), to account for business-level differences. Unobserved reviewer/experience factors (U) remain a limitation to causal interpretation.
+- **Base adjustment:** publication year (P), to account for publication-cohort differences and possible accumulated voting opportunities; business ID (B), to account for business-level differences.
+- **User analysis:** use repeated `user_id` records to condition out stable additive reviewer differences (R) in a separate conditional logistic model. The conditional likelihood receives slope information only from users with both observed outcomes; its contributing sample and fixed business-intercept penalty are documented in Sections 11-14 of `final_project_Yanlun.ipynb`. The data contain no measured reputation, followers, or elite status. Business/user cluster intervals address dependence and do not constitute reviewer-confounder adjustment.
+- **Remaining confounding:** review-specific experience factors (E), time-varying reviewer characteristics, and departures from the common-slope/additive-intercept model remain unresolved. The original combined reviewer/experience node is split below to state exactly which component a user intercept can address. This refinement does not make the causal effect identified.
 
 **Assumed causal diagram:**
 
@@ -16,14 +18,16 @@ Would increasing review length increase the probability of receiving at least on
 flowchart LR
     B["Business context: business ID proxy"] --> L["Review word count"]
     P["Publication year"] --> L
-    U["Unobserved reviewer/experience factors"] -.-> L
+    R["Stable reviewer traits: unmeasured, grouped by user_id"] -.-> L
+    E["Unobserved review-specific experience factors"] -.-> L
     L --> Y["At least one recorded useful vote"]
     B --> Y
     P --> Y
-    U -.-> Y
+    R -.-> Y
+    E -.-> Y
 ```
 
-The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common causes.
+The L-to-Y arrow is hypothesized; dashed arrows represent unobserved common causes. User conditioning can address stable additive R under the working model, while the path `L <- E -> Y` remains open. Increasing length also requires a specified writing intervention; the snapshot outcome has no known common follow-up duration.
 
 ## Q2 - causal question (answered by John)
 
