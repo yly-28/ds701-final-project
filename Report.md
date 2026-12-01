@@ -90,4 +90,23 @@ Under the assumptions of my causal diagram, the main model estimates a cool shar
 We can claim that, among voted reviews, a more negative tone than is typical for a review's rating goes with a modestly lower cool share, after adjusting for stars, business, time and, partly, the reviewer. We cannot claim that rewriting a review more negatively would lower its cool share. That would require our diagram to be right and its adjustments complete, and several gaps remain. The reviewer's actual experience is unobserved; stars stand in for it only partly, and adjusting for stars opens the path Tone ← Experience → Stars ← Reviewer → Cool share, which reviewer summaries close only partly. Reviewer traits and audience are only partly adjusted for, and barely at all for one-time reviewers. We analyze only reviews with at least one vote and never observe how many people saw a review. Tone is measured with error (a movie-review model, cut off at 512 tokens), which usually pulls estimates toward 0. The estimate also includes any effect working through review length. Finally, a 2005–2015 snapshot compares different reviews, never the same review rewritten.
 
 **QUESTION 3:** Question: How well does review text predict the star rating (low 1-2, mid 3, high 4-5), and which words carry the signal? (Question was answered by Xincheng (George))
-TODO
+We group stars into low (1–2 stars), mid (3) and high (4–5) and ask how accurately the text alone predicts the class and which terms the model relies on. A 5-class model confirms the grouping: 39% of its errors fall between 4 and 5 stars (macro-F1 0.536). The notebook is `final_project_George.ipynb`.
+
+**Approach and why.** Features are TF-IDF over unigrams and bigrams with min_df = 3 and stop words kept; the classifier is class-weighted multinomial logistic regression, chosen because it handles sparse text well and its coefficients answer the "which words" half of the question. Each pipeline choice came from the EDA and was then tested by ablation: the standard stop-word list removes "not", "no" and "never", which appear in 87% of low but 63% of high reviews, and negation phrases flip meaning (the weight of "good" on the low class is −4.25 while "not good" is +1.98). Classes are imbalanced (62.7% high), so macro-F1 is the primary metric. Cross-validation folds are grouped by business, because 123 terms such as dish, staff and venue names occur almost only at one business and a random split would let the model recognise businesses instead of reading sentiment; a temporal holdout (train 2005–2013, test 2014–2015) checks the rise in low ratings from 20% to 24%.
+
+**Evidence.** The main model reaches macro-F1 0.697 against 0.257 for the majority baseline (table below). Removing stop words or bigrams costs the most (0.673 and 0.676); restricting the vocabulary to the 10,000 most frequent terms costs little (0.690). Neither a linear SVM (0.688) nor an MLP on the same features (0.666 with 640,192 weights, versus 210,549 for logistic regression) beats it, and both lose on the mid class. The temporal holdout scores 0.707, so rating drift does not hurt prediction. High-class weights are praise (great, amazing, delicious), low-class weights are complaints and negation (worst, terrible, not, rude), and mid-class weights are hedges (but, however, ok, decent, not bad).
+
+| Model | Macro-F1 | Accuracy | F1 low / mid / high |
+|---|---:|---:|---:|
+| Majority class (baseline) | 0.257 | 0.627 | 0.00 / 0.00 / 0.77 |
+| **TF-IDF (1,2) + logistic regression (main)** | **0.697** | **0.787** | **0.76 / 0.45 / 0.88** |
+| – stop words removed | 0.673 | 0.766 | 0.74 / 0.42 / 0.86 |
+| – unigrams only | 0.676 | 0.757 | 0.74 / 0.44 / 0.85 |
+| – 10,000 most frequent features | 0.690 | 0.772 | 0.75 / 0.45 / 0.87 |
+| Linear SVM | 0.688 | 0.799 | 0.77 / 0.41 / 0.89 |
+| MLP, 64 units, 10,000 features | 0.666 | 0.791 | 0.75 / 0.36 / 0.88 |
+| Main model, train 2005–13, test 2014–15 | 0.707 | 0.809 | 0.79 / 0.44 / 0.89 |
+
+Grouped 5-fold cross-validation by business; last row is the temporal holdout.
+
+**Limitations.** The mid class is the bottleneck (F1 0.45): of 1,571 three-star reviews, 576 are predicted high and 310 low, and the misclassified ones read as praise with one reservation, a weighing of pros and cons that bag-of-words features cannot represent beyond bigrams. Star labels are noisy, the 10,000 reviews cover Pittsburgh-area businesses only ("pittsburgh" itself is a high-class term), and the predictive terms are associations with a rating, not causes of it; this question is predictive and makes no causal claim.
