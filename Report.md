@@ -1,4 +1,5 @@
 Yelp Reviews Final Project Report 
+
 AUTHORS: John Bestavros, Xincheng Ding (George), Yanlun Yi (Wilson)
 
 Link to private GitHub repository: https://github.com/yly-28/ds701-final-project
