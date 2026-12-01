@@ -7,7 +7,7 @@ Private repository for our DS701 Fall 2026 group project. We selected **Yelp rev
 | Member | Colab link |
 | --- | --- |
 | [@yly-28](https://github.com/yly-28) | TODO |
-| [@Johannes2755](https://github.com/Johannes2755) | TODO |
+| [@Johannes2755](https://github.com/Johannes2755) | [final_project_JohnB.ipynb] [causal_tone_cool.ipynb] (run locally in Jupyter; no Colab link) |
 | [@xiding-code](https://github.com/xiding-code) | [final_project_George.ipynb](final_project_George.ipynb) (run locally in Jupyter; no Colab link) |
 
 Each member can use their own Colab notebook. Add its link above and record actual work in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Team details and oral appointments are in [TEAM.md](TEAM.md).
