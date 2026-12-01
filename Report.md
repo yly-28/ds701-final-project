@@ -29,19 +29,34 @@ We transform review length using `log(1 + word_count)` to capture diminishing ma
 
 Predicted probabilities at 50 and 150 words are standardized over the same distribution of business-year profiles to ensure a comparable evaluation. Confidence intervals account for clustering by business and reviewer.
 
-## 3. Main Results
+## 3. Model Comparison and Main Results
+
+We construct six models to progressively account for publication year, business differences, sample composition, and reviewer-specific characteristics.
+
+| Model | Reviews | Odds Ratio | 95% CI |
+|---|---:|---:|---:|
+| M1. Length | 7,551 | 2.235 | [2.05, 2.44] |
+| M2. Length + Year | 7,551 | 2.213 | [2.03, 2.41] |
+| M3. Length + Year + Business | 7,551 | 2.286 | [2.10, 2.48] |
+| M4. Matched: Year + Business | 2,488 | 1.768 | [1.58, 1.98] |
+| M5. Matched: Pooled Business Penalty | 2,488 | 1.830 | [1.62, 2.06] |
+| M6. Matched: User Conditional | 2,488 | 1.883 | [1.52, 2.33] |
+
+Models 1–3 progressively introduce year and business fixed effects while maintaining the same sample. Model 4 repeats Model 3 on a restricted sample of 523 reviewers with both voting outcomes. Models 5 and 6 apply the same business penalty, with Model 6 additionally conditioning out reviewer-specific intercepts.
+
+The odds ratios remain significantly above one across all six models. In particular, the similar estimates from Models 5 and 6 (1.830 vs. 1.883) suggest that stable reviewer characteristics do not explain the observed positive association.
+
+To provide a more interpretable measure, we calculate standardized predicted probabilities at 50 and 150 words using the first three models.
 
 | Model | 50 Words | 150 Words | Difference |
 |---|---:|---:|---:|
-| Length Only | 32.07% | 51.34% | +19.27 pp |
-| Length + Year | 29.65% | 46.95% | +17.30 pp |
-| Length + Year + Business | 28.71% | 45.79% | +17.08 pp |
+| M1 | 32.07% | 51.34% | +19.27 pp |
+| M2 | 29.65% | 46.95% | +17.30 pp |
+| M3 | 28.71% | 45.79% | +17.08 pp |
 
-After controlling for publication year and business differences, the predicted probability of receiving at least one useful vote increases from **28.71% to 45.79%**, representing a difference of **17.08 percentage points** (95% CI: 15.35–18.81).
+Our main model (M3) estimates that the probability of receiving at least one useful vote increases from **28.71% to 45.79%**, a difference of **17.08 percentage points** (95% CI: 15.35–18.81).
 
-Controlling for publication year reduces the estimated difference, while adding business fixed effects produces only a small additional reduction. This suggests that publication timing explains part of the initial association, but substantial differences remain after adjustment.
-
-The predicted probability increases consistently between 50 and 150 words, with a gradually flattening relationship. Longer reviews may provide more detailed information that readers consider useful, although additional words may offer diminishing benefits.
+The conditional model (M6) provides complementary evidence through odds ratios rather than absolute predicted probabilities because reviewer-specific intercepts are conditioned out.
 
 ## 4. Robustness Checks
 
