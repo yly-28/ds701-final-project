@@ -1,13 +1,64 @@
 Yelp Reviews Final Project Report 
 
-AUTHORS: John Bestavros, Xincheng Ding (George), Yanlun Yi (Wilson)
+AUTHORS: John Bestavros, Xincheng Ding (George), Yanlun Li (Wilson)
 
 Link to private GitHub repository: https://github.com/yly-28/ds701-final-project
 
 **Project Description**: The three of us worked together to analyze the Yelp Reviews dataset, a corpus of 10,000 business reviews published on the Yelp website between the years of 2005 and 2015. The data centered around review text, users that gave reviews, the business under review, the number of votes the review got, as well what type of votes the review got. As we explored these features further, we devised three questions (one predictive, two causal) to see how these features related to one another, and whether or not new relationships could be established for Yelp reviews.
 
 **QUESTION 1:** Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times? (Question was answered by Yanlun (Wilson))
-TODO
+# Q1. Review Length and Useful Votes on Yelp
+
+## 1. Research Question and Exploratory Analysis
+
+Would expanding a 50-word Yelp review to 150 words increase its likelihood of receiving a useful vote? This analysis investigates whether the relationship between review length and useful votes persists after accounting for differences across publication years, businesses, and reviewers.
+
+Our dataset contains 10,000 reviews from 5,679 reviewers across 524 businesses, with 42.39% receiving at least one useful vote. Exploratory analysis reveals a strong positive relationship: the useful-vote rate increases from 23.32% in the shortest review quartile to 62.22% in the longest. However, these observed differences may reflect factors other than review length, motivating further statistical analysis.
+
+## 2. Methodology
+
+To improve comparability, we progressively account for three potential confounding factors:
+
+- **Publication year:** Earlier reviews may have had more time to accumulate votes.
+- **Business differences:** Businesses may differ in popularity, customer engagement, and review visibility.
+- **Reviewer differences:** Individual writing styles, reputation, and audience engagement may influence both review length and useful votes.
+
+The main modeling sample includes 7,551 reviews from 186 businesses with both short (40–60 words) and long (140–160 words) reviews during 2008–2015.
+
+We transform review length using `log(1 + word_count)` to capture diminishing marginal changes on the log-odds scale. We employ **Firth logistic regression** with business and year fixed effects to address separation caused by businesses where no sampled review received a useful vote, allowing these businesses to remain in the analysis.
+
+Predicted probabilities at 50 and 150 words are standardized over the same distribution of business-year profiles to ensure a comparable evaluation. Confidence intervals account for clustering by business and reviewer.
+
+## 3. Main Results
+
+| Model | 50 Words | 150 Words | Difference |
+|---|---:|---:|---:|
+| Length Only | 32.07% | 51.34% | +19.27 pp |
+| Length + Year | 29.65% | 46.95% | +17.30 pp |
+| Length + Year + Business | 28.71% | 45.79% | +17.08 pp |
+
+After controlling for publication year and business differences, the predicted probability of receiving at least one useful vote increases from **28.71% to 45.79%**, representing a difference of **17.08 percentage points** (95% CI: 15.35–18.81).
+
+Controlling for publication year reduces the estimated difference, while adding business fixed effects produces only a small additional reduction. This suggests that publication timing explains part of the initial association, but substantial differences remain after adjustment.
+
+The predicted probability increases consistently between 50 and 150 words, with a gradually flattening relationship. Longer reviews may provide more detailed information that readers consider useful, although additional words may offer diminishing benefits.
+
+## 4. Robustness Checks
+
+We conduct several additional analyses to evaluate the stability of the main findings:
+
+- **Reviewer fixed effects:** Conditional logistic regression on 2,488 reviews from 523 reviewers produces an odds ratio of 1.88 (95% CI: 1.52–2.33), compared with 1.83 in the corresponding pooled model. The association therefore persists when comparing reviews written by the same author.
+- **Model specification:** A flexible spline model produces a probability difference of 17.73 percentage points, indicating that the main finding is not dependent on the log-transformed functional form.
+- **Sample selection:** Including all businesses within eligible publication years produces a similar difference of 17.51 percentage points.
+- **Business maturity:** Adding a proxy for business review history changes the year-adjusted probability difference by only 0.03 percentage points.
+
+Together, these checks demonstrate that the positive association is robust across alternative model specifications, sample restrictions, and adjustment strategies.
+
+## 5. Conclusion and Limitations
+
+Longer Yelp reviews are consistently associated with a higher probability of receiving useful votes, even after accounting for business, publication year, and stable reviewer characteristics.
+
+However, the relationship should not be interpreted as causal.
 
 **QUESTION 2:** What exactly makes a review cool as compared to funny or useful? Among reviews with at least one vote, would the review’s cool share be lower if its text were written in a more negative tone, holding its star rating fixed? (Question was answered by **John**)
 
