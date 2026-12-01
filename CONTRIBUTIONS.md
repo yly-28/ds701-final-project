@@ -18,6 +18,7 @@ Record each member's actual completed work, with links to the relevant Colab not
 
 ## @xiding-code
 
-- Name: TODO.
-- Work completed: TODO.
-- Supporting links / files: TODO.
+- Name: George (Xincheng Ding).
+- Work completed: Q3, the predictive question (how well review text predicts the star class low / mid / high, and which words carry the signal). Audited and cleaned the data (duplicates, constant fields, URL normalisation), ran the EDA that fixed the text-pipeline choices (class balance and macro-F1, vocabulary size and min_df, negation and stop words, rating drift over time, business-specific vocabulary) and the evaluation design (5-fold cross-validation grouped by business plus a 2005-2013 / 2014-2015 temporal holdout).
+- Built and evaluated the models: majority baseline, TF-IDF (unigrams + bigrams) with class-weighted logistic regression as the main model, ablations (stop words, n-grams, min_df, vocabulary size), linear SVM and an MLP, a 5-class model to justify the 3-class grouping, coefficient analysis of the signal words, and an error analysis of 3-star reviews. Wrote the Q3 section of the report.
+- Supporting links / files: [Q3 notebook](final_project_George.ipynb) (runs top to bottom on a fresh kernel in about 3 minutes, seed 701), [Q3 section of Report.md](Report.md), [Q3 entry in QUESTIONS.md](QUESTIONS.md).
