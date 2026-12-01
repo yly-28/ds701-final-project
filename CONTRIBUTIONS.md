@@ -4,9 +4,10 @@ Record each member's actual completed work, with links to the relevant Colab not
 
 ## @yly-28
 
-- Name: Wilson.
-- Work completed: TODO.
-- Supporting links / files: TODO.
+- Name: Yanlun.
+- Work completed: Analyzed how review length relates to receiving at least one useful vote on Yelp. Developed the Q1 causal diagram and evaluated time since a business's first sampled review as a proxy for its age.
+- Fitted six models, including a within-reviewer comparison. Estimated the difference in useful-vote probability between 50 and 150 words for the same mix of businesses and publication years, with uncertainty intervals and sensitivity checks.
+- Supporting files: [Q1 analysis notebook](final_project_Yanlun.ipynb) and [Q1 research question and causal diagram](QUESTIONS.md).
 
 ## @Johannes2755
 
