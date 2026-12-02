@@ -14,7 +14,7 @@ Record each member's actual completed work, with links to the relevant Colab not
 - Name: John.
 - Work completed: final_project_JohnB (early EDA around how a "cool" vote works, early cool share analysis, installation of BERT Module).
 - causal_tone_cool (official runnable notebook that asks whether or not cool share declines with less positive reviews. Created an estimate of cool share based on tone change, then re-ran the estimate for four separate adjustments.)
-- Supporting files: [Q2 Causal Diagram](README.md), tone_distilbert_sst2.csv. This was the csv that saved all of the tone scores the DistilBERT model gave for all 10,000 reviews in the dataset.
+- Supporting files: [Q2 Causal Diagram](QUESTIONS.md), tone_distilbert_sst2.csv. This was the csv that saved all of the tone scores the DistilBERT model gave for all 10,000 reviews in the dataset.
 
 ## @xiding-code
 
