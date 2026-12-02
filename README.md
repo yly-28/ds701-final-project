@@ -6,7 +6,7 @@ Private repository for our DS701 Fall 2026 group project. We selected **Yelp rev
 
 | Member | Colab link |
 | --- | --- |
-| [@yly-28](https://github.com/yly-28) | TODO |
+| [@yly-28](https://github.com/yly-28) | [Open Q1 in Colab](https://colab.research.google.com/github/yly-28/ds701-final-project/blob/main/final_project_Yanlun.ipynb) |
 | [@Johannes2755](https://github.com/Johannes2755) | [final_project_JohnB.ipynb](final_project_JohnB.ipynb) [causal_tone_cool.ipynb](causal_tone_cool.ipynb) (run locally in Jupyter; no Colab link) |
 | [@xiding-code](https://github.com/xiding-code) | [final_project_George.ipynb](final_project_George.ipynb) (run locally in Jupyter; no Colab link) |
 
