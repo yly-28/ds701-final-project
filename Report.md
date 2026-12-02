@@ -6,74 +6,23 @@ Link to private GitHub repository: https://github.com/yly-28/ds701-final-project
 
 **Project Description**: The three of us worked together to analyze the Yelp Reviews dataset, a corpus of 10,000 business reviews published on the Yelp website between the years of 2005 and 2015. The data centered around review text, users that gave reviews, the business under review, the number of votes the review got, as well what type of votes the review got. As we explored these features further, we devised three questions (one predictive, two causal) to see how these features related to one another, and whether or not new relationships could be established for Yelp reviews.
 
-**QUESTION 1:** Would increasing review length increase the probability of receiving at least one useful vote, or can the observed relationship be explained by differences between reviewers, businesses, and publication times? (Question was answered by Yanlun (Wilson))
-# Q1. Review Length and Useful Votes on Yelp
+**QUESTION 1:** Would expanding a 50-word account of a visit to 150 words make it more likely to receive at least one useful vote? *Yanlun (Wilson)*
 
-## 1. Research Question and Exploratory Analysis
+**Observed differences.** In the snapshot of 10,000 Yelp reviews, 42.39% had received a useful vote. The rate rose from 23.32% in the shortest quarter (1–49 words) to 62.22% in the longest (165–942 words). Earlier reviews had longer to collect votes. Among 1,944 reviews from 2008–2015 near the two target lengths (40–60 and 140–160 words), giving both groups the same mix of publication years reduced the gap from 21.39 to 19.29 percentage points. In a separate check on 1,761 reviews, adding days since the business’s first sampled review changed the year-adjusted gap by 0.03 points. This proxy captures only the business’s sampled history.
 
-Would expanding a 50-word Yelp review to 150 words increase its likelihood of receiving a useful vote? This analysis investigates whether the relationship between review length and useful votes persists after accounting for differences across publication years, businesses, and reviewers.
+We compared short and long reviews of the same business in the same year. Among the 872 reviews from 120 businesses, the useful-vote rates were 25.29% and 49.06% after weighting both groups to the same mix of businesses and years. This **23.77-point gap** describes reviews in the two observed length ranges.
 
-Our dataset contains 10,000 reviews from 5,679 reviewers across 524 businesses, with 42.39% receiving at least one useful vote. Exploratory analysis reveals a strong positive relationship: the useful-vote rate increases from 23.32% in the shortest review quartile to 62.22% in the longest. However, these observed differences may reflect factors other than review length, motivating further statistical analysis.
+**Exact-length estimates.** To compare exactly 50 and 150 words, we fit logistic regressions to all 7,551 reviews from the 186 businesses with both ranges represented during 2008–2015. Model 1 used log-transformed word count alone. Models 2 and 3 successively added year and business baselines to account for differences in voting opportunity and visibility. Firth’s correction retained three businesses whose sampled reviews received no useful votes. We averaged predictions over the same 217 business–year combinations at both lengths, weighting each by its share of the 872 reviews. Approximate 95% confidence intervals account for correlation among reviews by the same author or of the same business.
 
-## 2. Methodology
-
-To improve comparability, we progressively account for three potential confounding factors:
-
-- **Publication year:** Earlier reviews may have had more time to accumulate votes.
-- **Business differences:** Businesses may differ in popularity, customer engagement, and review visibility.
-- **Reviewer differences:** Individual writing styles, reputation, and audience engagement may influence both review length and useful votes.
-
-The main modeling sample includes 7,551 reviews from 186 businesses with both short (40–60 words) and long (140–160 words) reviews during 2008–2015.
-
-We transform review length using `log(1 + word_count)` to capture diminishing marginal changes on the log-odds scale. We employ **Firth logistic regression** with business and year fixed effects to address separation caused by businesses where no sampled review received a useful vote, allowing these businesses to remain in the analysis.
-
-Predicted probabilities at 50 and 150 words are standardized over the same distribution of business-year profiles to ensure a comparable evaluation. Confidence intervals account for clustering by business and reviewer.
-
-## 3. Model Comparison and Main Results
-
-We construct six models to progressively account for publication year, business differences, sample composition, and reviewer-specific characteristics.
-
-| Model | Reviews | Odds Ratio | 95% CI |
+| Model | 50 words | 150 words | Gap in percentage points (95% CI) |
 |---|---:|---:|---:|
-| M1. Length | 7,551 | 2.235 | [2.05, 2.44] |
-| M2. Length + Year | 7,551 | 2.213 | [2.03, 2.41] |
-| M3. Length + Year + Business | 7,551 | 2.286 | [2.10, 2.48] |
-| M4. Matched: Year + Business | 2,488 | 1.768 | [1.58, 1.98] |
-| M5. Matched: Pooled Business Penalty | 2,488 | 1.830 | [1.62, 2.06] |
-| M6. Matched: User Conditional | 2,488 | 1.883 | [1.52, 2.33] |
+| 1. Length only | 32.07% | 51.34% | 19.27 (17.23–21.31) |
+| 2. Length + year | 29.65% | 46.95% | 17.30 (15.39–19.21) |
+| **3. Length + year + business** | **28.71%** | **45.79%** | **17.08 (15.35–18.81)** |
 
-Models 1–3 progressively introduce year and business fixed effects while maintaining the same sample. Model 4 repeats Model 3 on a restricted sample of 523 reviewers with both voting outcomes. Models 5 and 6 apply the same business penalty, with Model 6 additionally conditioning out reviewer-specific intercepts.
+**Reviewer differences.** In the full sample, 75.1% of reviewers appeared only once. The within-author analysis used 2,488 reviews by 523 authors who had reviews both with and without a useful vote. Repeating Model 3 on those reviews (Model 4) gave an odds ratio of 1.77 for 150 versus 50 words, compared with 2.29 in the full modeling sample. Models 5 and 6 kept the same reviews and pulled estimates for sparsely reviewed businesses toward a common baseline. Pooling authors gave an odds ratio of 1.83 (Model 5). When we compared reviews by the same author (Model 6), the estimated odds at 150 words were **1.88 times** those at 50 (95% interval 1.52–2.33). The association persisted after accounting for stable reviewer differences.
 
-The odds ratios remain significantly above one across all six models. In particular, the similar estimates from Models 5 and 6 (1.830 vs. 1.883) suggest that stable reviewer characteristics do not explain the observed positive association.
-
-To provide a more interpretable measure, we calculate standardized predicted probabilities at 50 and 150 words using the first three models.
-
-| Model | 50 Words | 150 Words | Difference |
-|---|---:|---:|---:|
-| M1 | 32.07% | 51.34% | +19.27 pp |
-| M2 | 29.65% | 46.95% | +17.30 pp |
-| M3 | 28.71% | 45.79% | +17.08 pp |
-
-Our main model (M3) estimates that the probability of receiving at least one useful vote increases from **28.71% to 45.79%**, a difference of **17.08 percentage points** (95% CI: 15.35–18.81).
-
-The conditional model (M6) provides complementary evidence through odds ratios rather than absolute predicted probabilities because reviewer-specific intercepts are conditioned out.
-
-## 4. Robustness Checks
-
-We conduct several additional analyses to evaluate the stability of the main findings:
-
-- **Reviewer fixed effects:** Conditional logistic regression on 2,488 reviews from 523 reviewers produces an odds ratio of 1.88 (95% CI: 1.52–2.33), compared with 1.83 in the corresponding pooled model. The association therefore persists when comparing reviews written by the same author.
-- **Model specification:** A flexible spline model produces a probability difference of 17.73 percentage points, indicating that the main finding is not dependent on the log-transformed functional form.
-- **Sample selection:** Including all businesses within eligible publication years produces a similar difference of 17.51 percentage points.
-- **Business maturity:** Adding a proxy for business review history changes the year-adjusted probability difference by only 0.03 percentage points.
-
-Together, these checks demonstrate that the positive association is robust across alternative model specifications, sample restrictions, and adjustment strategies.
-
-## 5. Conclusion and Limitations
-
-Longer Yelp reviews are consistently associated with a higher probability of receiving useful votes, even after accounting for business, publication year, and stable reviewer characteristics.
-
-However, the relationship should not be interpreted as causal.
+**Robustness and limitations.** The main model estimated a **17.08-point gap**. A more flexible length curve gave 17.73 points, and refitting across all 524 businesses gave 17.51 points for the same reference population. Only 48 of the 523 authors wrote in both length ranges. An eventful visit may prompt a longer account with details readers value, and the data lack view counts and vote dates. The causal effect of adding words remains uncertain. A direct test would randomly show readers short or long versions of the same account with equal exposure and voting time.
 
 # QUESTION 2
 **What exactly makes a review cool as compared to funny or useful? Among reviews with at least one vote, would the review’s cool share be lower if its text were written in a more negative tone, holding its star rating fixed? (Question was answered by John)**
